@@ -1,3 +1,4 @@
+# Allow all crawlers and search engines
 User-agent: *
 Allow: /
 
