@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import logo from '../assets/logo.svg';
+import mark from '../assets/mark.png';
 
 interface Props {
   title: string;
@@ -121,9 +122,12 @@ const current = Astro.url.pathname;
 
     <footer class="mt-20 border-t border-[var(--border)]">
       <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p>&copy; 2001-2026 Alvaro Lopez Ortega and contributors.</p>
-          <p class="mt-1">Cherokee is free software under the GNU GPL v2. <a class="underline hover:text-[var(--text)]" href="/license.html">License</a>.</p>
+        <div class="flex items-center gap-4">
+          <img src={mark.src} alt="" width="63" height="48" class="h-9 w-auto opacity-80" aria-hidden="true" />
+          <div>
+            <p>&copy; 2001-2026 Alvaro Lopez Ortega and contributors.</p>
+            <p class="mt-1">Cherokee is free software under the GNU GPL v2. <a class="underline hover:text-[var(--text)]" href="/license.html">License</a>.</p>
+          </div>
         </div>
         <div class="flex flex-wrap gap-x-5 gap-y-2">
           <a class="hover:text-[var(--text)]" href="/downloads.html">Download</a>
