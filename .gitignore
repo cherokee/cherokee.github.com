@@ -1,2 +1,8 @@
-_site/*
-*~
+node_modules/
+dist/
+.astro/
+src/generated/
+public/doc/
+.DS_Store
+*.log
+public/sitemap.xml

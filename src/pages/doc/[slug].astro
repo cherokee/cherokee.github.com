@@ -1,0 +1,76 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import DocLayout from '../../layouts/DocLayout.astro';
+import DocsHome from '../../components/DocsHome.astro';
+import manifest from '../../generated/docs/manifest.json';
+
+export function getStaticPaths() {
+  const docs = manifest as any;
+  return Object.values(docs.pages).map((p: any) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const docs = manifest as any;
+const page = docs.pages[slug];
+if (!page) throw new Error(`Unknown doc page: ${slug}`);
+
+const isHome = slug === 'index';
+const body = isHome
+  ? ''
+  : fs.readFileSync(path.join(process.cwd(), 'src/generated/docs', `${slug}.html`), 'utf-8');
+const headings = ((page.headings as { level: number; id: string; text: string }[]) || []).filter(
+  (h) => h.level === 2 || h.level === 3,
+);
+const prev = page.prev ? docs.pages[page.prev] : null;
+const next = page.next ? docs.pages[page.next] : null;
+const sourceUrl = `https://github.com/cherokee/webserver/blob/master/doc/${page.source}`;
+---
+
+<DocLayout title={page.title} slug={slug}>
+  {isHome ? (
+    <DocsHome />
+  ) : (
+  <article>
+    <header class="mb-6 border-b border-[var(--border)] pb-5">
+      <h1 class="text-3xl font-semibold tracking-tight">{page.title}</h1>
+      <p class="mt-2 text-xs text-[var(--text-muted)]">
+        Manual page generated from
+        <a class="underline hover:text-[var(--text)]" href={sourceUrl}>doc/{page.source}</a>
+        · webserver@{docs.commit}
+      </p>
+    </header>
+
+    <div class="prose-doc" set:html={body} />
+
+    <footer class="mt-12 flex flex-col gap-4 border-t border-[var(--border)] pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <a class="text-[var(--text-muted)] hover:text-[var(--text)]" href={sourceUrl}>Edit this page on GitHub</a>
+      <div class="flex gap-4">
+        {prev && <a class="font-medium text-brand-600 hover:underline dark:text-brand-300" href={prev.url}>← {prev.title}</a>}
+        {next && <a class="font-medium text-brand-600 hover:underline dark:text-brand-300" href={next.url}>{next.title} →</a>}
+      </div>
+    </footer>
+  </article>
+  )}
+
+  {headings.length > 0 && (
+    <nav slot="toc" aria-label="On this page" class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-8">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">On this page</p>
+      <ul class="mt-2 space-y-1 border-l border-[var(--border)]">
+        {headings.map((h) => (
+          <li>
+            <a
+              href={`#${h.id}`}
+              class:list={[
+                'block border-l-2 border-transparent py-0.5 text-[0.78rem] leading-snug text-[var(--text-muted)] hover:text-[var(--text)]',
+                h.level === 3 ? 'pl-6' : 'pl-3',
+              ]}
+            >
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</DocLayout>

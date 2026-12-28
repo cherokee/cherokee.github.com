@@ -1,0 +1,124 @@
+[
+  {
+    "title": "Getting started",
+    "href": "basics",
+    "pages": [
+      "basics",
+      "basics_why_cherokee",
+      "basics_requirements",
+      "basics_download",
+      "basics_quickstart",
+      "basics_installation",
+      "basics_installation_unix",
+      "basics_installation_osx",
+      "basics_installation_freebsd",
+      "basics_installation_git",
+      "basics_upgrade",
+      "basics_upgrade_1_3",
+      "basics_running_cherokee"
+    ]
+  },
+  {
+    "title": "Configuration",
+    "href": "config",
+    "pages": [
+      "config",
+      "config_walkthrough",
+      "config_general",
+      "config_virtual_servers",
+      "config_virtual_servers_evhost",
+      "config_virtual_servers_rule",
+      "config_virtual_servers_rule_types",
+      "config_info_sources",
+      "config_advanced",
+      "config_wizards",
+      "config_index",
+      "config_status"
+    ]
+  },
+  {
+    "title": "Cookbook",
+    "href": "cookbook",
+    "pages": [
+      "cookbook",
+      "cookbook_authentication",
+      "cookbook_cross_compilation",
+      "cookbook_dbslayer",
+      "cookbook_embedding_cherokee",
+      "cookbook_maintenance",
+      "cookbook_managing_logs",
+      "cookbook_optimizations",
+      "cookbook_redirs",
+      "cookbook_ssl",
+      "cookbook_https_accelerator",
+      "cookbook_streaming",
+      "cookbook_php",
+      "cookbook_ror",
+      "cookbook_django",
+      "cookbook_coldfusion",
+      "cookbook_drupal",
+      "cookbook_wordpress",
+      "cookbook_alfresco",
+      "cookbook_mono",
+      "cookbook_glassfish",
+      "cookbook_joomla",
+      "cookbook_kumbia",
+      "cookbook_liferay",
+      "cookbook_mailman",
+      "cookbook_moodle",
+      "cookbook_nagios",
+      "cookbook_phpbb",
+      "cookbook_phpmyadmin",
+      "cookbook_sugarcrm",
+      "cookbook_concrete5",
+      "cookbook_symfony",
+      "cookbook_trac",
+      "cookbook_zend",
+      "cookbook_uwsgi",
+      "cookbook_http_to_https",
+      "cookbook_traffic_restriction",
+      "cookbook_domain_matching"
+    ]
+  },
+  {
+    "title": "Modules",
+    "href": "modules",
+    "pages": [
+      "modules",
+      "modules_handlers",
+      "modules_validators",
+      "modules_encoders",
+      "modules_loggers",
+      "modules_balancers"
+    ]
+  },
+  {
+    "title": "Other information",
+    "href": "other",
+    "pages": [
+      "other",
+      "other_faq",
+      "other_front_line_cache",
+      "other_os_tuning",
+      "other_goodies",
+      "other_graphs",
+      "other_signals",
+      "other_community",
+      "other_errors",
+      "other_bundle"
+    ]
+  },
+  {
+    "title": "Development",
+    "href": "dev",
+    "pages": [
+      "dev",
+      "dev_quickstart",
+      "dev_code",
+      "dev_debug",
+      "dev_cherokee.conf",
+      "dev_qa",
+      "dev_ctk"
+    ]
+  }
+]

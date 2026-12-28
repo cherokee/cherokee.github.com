@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand-50: #fff1f2;
+  --color-brand-100: #ffe0e1;
+  --color-brand-200: #ffc6c9;
+  --color-brand-300: #ff9da2;
+  --color-brand-400: #f8636c;
+  --color-brand-500: #e93542;
+  --color-brand-600: #c8102e;
+  --color-brand-700: #a80d26;
+  --color-brand-800: #8b0f24;
+  --color-brand-900: #751222;
+}
+
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-muted: #f5f6f8;
+  --border: #e2e5ea;
+  --text: #16181d;
+  --text-muted: #5a6270;
+  --code-bg: #f4f5f7;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: #0b0d12;
+  --surface-muted: #11141b;
+  --border: #232833;
+  --text: #e8ebf0;
+  --text-muted: #98a1b1;
+  --code-bg: #141822;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--surface);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand-500) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-brand-600);
+  color: #fff;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+.prose-doc {
+  color: var(--text);
+  font-size: 0.975rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.prose-doc > :first-child {
+  margin-top: 0;
+}
+
+.prose-doc .paragraph {
+  margin: 0.9rem 0;
+}
+
+.prose-doc p {
+  margin: 0.6rem 0;
+}
+
+.prose-doc a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-brand-600) 35%, transparent);
+  text-underline-offset: 3px;
+}
+.dark .prose-doc a {
+  color: var(--color-brand-300);
+  text-decoration-color: color-mix(in srgb, var(--color-brand-300) 40%, transparent);
+}
+.prose-doc a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose-doc h2,
+.prose-doc h3,
+.prose-doc h4 {
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  scroll-margin-top: 6rem;
+}
+.prose-doc h2 {
+  font-size: 1.45rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+.prose-doc h3 {
+  font-size: 1.15rem;
+  margin: 1.8rem 0 0.6rem;
+}
+.prose-doc h4 {
+  font-size: 1rem;
+  margin: 1.4rem 0 0.4rem;
+}
+
+.prose-doc ul,
+.prose-doc ol {
+  margin: 0.75rem 0 0.95rem 1.4rem;
+}
+.prose-doc ul {
+  list-style: disc;
+}
+.prose-doc ol {
+  list-style: decimal;
+}
+.prose-doc li {
+  margin: 0.3rem 0;
+}
+.prose-doc li p {
+  margin: 0.2rem 0;
+}
+
+.prose-doc .breadcrumb {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.prose-doc .breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.prose-doc .breadcrumb a:hover {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+}
+
+.prose-doc code,
+.prose-doc tt {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.32em;
+}
+
+.prose-doc pre,
+.prose-doc .literallayout {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.prose-doc pre code,
+.prose-doc pre tt {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose-doc .tableblock {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.prose-doc table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+.prose-doc th,
+.prose-doc td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-doc th {
+  background: var(--surface-muted);
+  font-weight: 600;
+}
+
+.prose-doc img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  margin: 1rem 0;
+}
+
+.prose-doc blockquote {
+  border-left: 3px solid var(--color-brand-500);
+  padding: 0.2rem 1rem;
+  color: var(--text-muted);
+  margin: 1rem 0;
+}
+
+.prose-doc .admonitionblock > table {
+  border: 0;
+  width: auto;
+}
+.prose-doc .admonitionblock td.content {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--color-brand-500);
+  background: var(--surface-muted);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.prose-doc .sectionbody {
+  margin: 0;
+}
+
+.prose-doc .literalblock {
+  margin: 1rem 0;
+}
+
+/* Pagefind UI overrides */
+.pagefind-ui {
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--color-brand-600);
+  --pagefind-ui-text: var(--text);
+  --pagefind-ui-background: var(--surface);
+  --pagefind-ui-border: var(--border);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 8px;
+  --pagefind-ui-font: var(--font-sans);
+}

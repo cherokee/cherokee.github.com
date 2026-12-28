@@ -1,0 +1,216 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import logo from '../assets/logo.png';
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title,
+  description = 'Cherokee is a lightweight, flexible web server written in C. FastCGI, SCGI, uWSGI, TLS, reverse proxy, load balancing and a web admin interface.',
+  path = Astro.url.pathname,
+} = Astro.props;
+
+const canonical = new URL(path, 'https://cherokee-project.com').toString();
+const fullTitle = title === 'Cherokee Web Server' ? title : `${title} | Cherokee Web Server`;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/downloads.html', label: 'Download' },
+  { href: '/doc/', label: 'Docs' },
+  { href: '/contribute.html', label: 'Contribute' },
+];
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#c8102e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cherokee Web Server" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (function () {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <div class="flex items-center gap-8">
+          <a href="/" class="flex items-center" aria-label="Cherokee home">
+            <img src={logo.src} alt="Cherokee" class="h-9 w-auto dark:rounded-md dark:bg-white/90 dark:px-2 dark:py-1" width="540" height="214" />
+          </a>
+          <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+            {nav.map((item) => (
+              <a
+                href={item.href}
+                aria-current={current === item.href || (item.href !== '/' && current.startsWith(item.href.replace('.html', ''))) ? 'page' : undefined}
+                class:list={[
+                  'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                  current === item.href || (item.href !== '/' && current.startsWith(item.href.replace('.html', '')))
+                    ? 'text-brand-600 dark:text-brand-300'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text)]',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-search-open
+            class="hidden items-center gap-2 rounded-md border border-[var(--border)] px-3 py-1.5 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text)] sm:flex"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            Search docs
+          </button>
+          <a
+            href="https://github.com/cherokee/webserver"
+            class="rounded-md p-2 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+            aria-label="Cherokee on GitHub"
+          >
+            <svg viewBox="0 0 16 16" fill="currentColor" class="h-5 w-5" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+          </a>
+          <button type="button" data-theme-toggle class="rounded-md p-2 text-[var(--text-muted)] transition-colors hover:text-[var(--text)]" aria-label="Toggle color theme">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5 dark:hidden" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden h-5 w-5 dark:block" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </button>
+          <button type="button" data-menu-toggle class="rounded-md p-2 text-[var(--text-muted)] md:hidden" aria-label="Toggle menu" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+      <nav data-mobile-menu class="hidden border-t border-[var(--border)] px-5 py-3 md:hidden" aria-label="Mobile">
+        <ul class="space-y-1">
+          {nav.map((item) => (
+            <li><a href={item.href} class="block rounded-md px-3 py-2 text-sm text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]">{item.label}</a></li>
+          ))}
+          <li><button type="button" data-search-open class="block w-full rounded-md px-3 py-2 text-left text-sm text-[var(--text-muted)] hover:bg-[var(--surface-muted)]">Search docs</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t border-[var(--border)]">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p>&copy; 2001-2026 Alvaro Lopez Ortega and contributors.</p>
+          <p class="mt-1">Cherokee is free software under the GNU GPL v2. <a class="underline hover:text-[var(--text)]" href="/license.html">License</a>.</p>
+        </div>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <a class="hover:text-[var(--text)]" href="/downloads.html">Download</a>
+          <a class="hover:text-[var(--text)]" href="/doc/">Documentation</a>
+          <a class="hover:text-[var(--text)]" href="/contribute.html">Contribute</a>
+          <a class="hover:text-[var(--text)]" href="https://github.com/cherokee/webserver">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="search-dialog" class="m-auto w-[min(42rem,92vw)] rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-[var(--text)] shadow-2xl backdrop:bg-black/50">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-lg font-semibold">Search documentation</h2>
+        <button type="button" data-search-close class="rounded-md p-1.5 text-[var(--text-muted)] hover:text-[var(--text)]" aria-label="Close search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="search-ui"></div>
+      <p id="search-fallback" class="text-sm text-[var(--text-muted)]"></p>
+    </dialog>
+
+    <script>
+      const root = document.documentElement;
+      const themeBtn = document.querySelector('[data-theme-toggle]');
+      themeBtn?.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      });
+
+      const menuBtn = document.querySelector('[data-menu-toggle]');
+      const menu = document.querySelector('[data-mobile-menu]');
+      menuBtn?.addEventListener('click', () => {
+        const open = menu?.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
+      let searchLoaded = false;
+      let searchPending = false;
+
+      async function openSearch() {
+        if (!dialog) return;
+        dialog.showModal();
+        const fallback = document.getElementById('search-fallback');
+        if (searchLoaded) return;
+        if (searchPending) return;
+        searchPending = true;
+        try {
+          if (!document.querySelector('link[data-pagefind-ui]')) {
+            const css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = '/pagefind/pagefind-ui.css';
+            css.dataset.pagefindUi = '';
+            document.head.appendChild(css);
+          }
+          await new Promise<void>((resolve, reject) => {
+            const existing = (window as any).PagefindUI;
+            if (existing) return resolve();
+            const script = document.createElement('script');
+            script.src = '/pagefind/pagefind-ui.js';
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error('load failed'));
+            document.head.appendChild(script);
+          });
+          if ((window as any).PagefindUI) {
+            new (window as any).PagefindUI({ element: '#search-ui', showSubResults: true, resetStyles: false });
+            searchLoaded = true;
+            if (fallback) fallback.textContent = '';
+            const input = dialog.querySelector<HTMLInputElement>('#search-ui input');
+            input?.focus();
+          }
+        } catch {
+          if (fallback) fallback.textContent = 'Search is available on the published site.';
+        } finally {
+          searchPending = false;
+        }
+      }
+
+      document.querySelectorAll('[data-search-open]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+          menu?.classList.add('hidden');
+          openSearch();
+        }),
+      );
+      document.querySelector('[data-search-close]')?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    </script>
+  </body>
+</html>

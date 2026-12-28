@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contribute" description="Report bugs, send changes, help with translations and sign the contributor agreement.">
+  <div class="mx-auto max-w-4xl px-5 py-12 sm:py-16">
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Contribute to Cherokee</h1>
+    <p class="mt-4 max-w-2xl text-lg text-[var(--text-muted)]">
+      Bug reports, feature requests and patches all go through GitHub. You do not need to be a C
+      developer to help.
+    </p>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-5">
+        <h2 class="font-semibold">Report an issue</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          Search first, then file a bug or feature request on the issue tracker. Include the version
+          you are running and the steps that reproduce the problem.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="https://github.com/cherokee/webserver/issues/new">New issue</a>
+          <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="https://github.com/cherokee/webserver/issues">Issue tracker</a>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-5">
+        <h2 class="font-semibold">Send a change</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          Fork the repository, create a topic branch and open a pull request. The contributor guide
+          covers the build, the QA bench and the commit conventions.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="https://github.com/cherokee/webserver/blob/master/contributing.md">Contributor guide</a>
+          <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="https://github.com/cherokee/webserver">Source code</a>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-5">
+        <h2 class="font-semibold">Translations</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          The interface translations live in the source tree. Fixes and new languages are welcome as
+          pull requests.
+        </p>
+        <div class="mt-4 text-sm">
+          <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="https://github.com/cherokee/webserver/tree/master/po">Translation sources</a>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-5">
+        <h2 class="font-semibold">Security reports</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          Do not open a public issue for security problems. The security policy explains how to
+          reach the maintainers privately.
+        </p>
+        <div class="mt-4 text-sm">
+          <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="https://github.com/cherokee/webserver/blob/master/SECURITY.md">Security policy</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-12 rounded-2xl border border-[var(--border)] p-6 sm:p-8">
+      <h2 class="text-xl font-semibold tracking-tight">Cherokee Contributor Agreement</h2>
+      <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+        Before a significant contribution can be merged, the project asks contributors to sign the
+        Cherokee Contributor Agreement. It keeps the license and copyright of the codebase
+        consistent, so users can rely on continued distribution under the GPL.
+      </p>
+      <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm">
+        <li>
+          Download the document as
+          <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="/static/doc/Cherokee_Contribution_Agreement_v1.pdf">PDF</a>
+          or
+          <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="/static/doc/Cherokee_Contribution_Agreement_v1.odt">OpenDocument</a>.
+        </li>
+        <li>Print it, sign it and scan it.</li>
+        <li>Email the scan to <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="mailto:alvaro@alobbs.com">alvaro@alobbs.com</a>.</li>
+      </ol>
+      <p class="mt-4 text-sm text-[var(--text-muted)]">
+        Cherokee is distributed under the
+        <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="https://github.com/cherokee/webserver/blob/master/COPYING">GNU General Public License v2</a>.
+        See also the <a class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300" href="/license.html">license page</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

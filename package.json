@@ -1,0 +1,26 @@
+{
+  "name": "cherokee-website",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "docs": "python3 scripts/render_docs.py",
+    "dev": "npm run docs && astro dev",
+    "build": "npm run docs && astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check && python3 scripts/check_site.py"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "pagefind": "^1.6.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

@@ -1,0 +1,71 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import manifest from '../generated/docs/manifest.json';
+
+interface Props {
+  title: string;
+  slug: string;
+}
+
+const { title, slug } = Astro.props;
+const docs = manifest as any;
+const nav = docs.nav as { title: string; href: string; pages: { slug: string; title: string }[] }[];
+---
+
+<BaseLayout title={`${title} | Documentation`} path={slug === 'index' ? '/doc/' : `/doc/${slug}.html`}>
+  <div class="mx-auto max-w-7xl px-5 py-8 lg:py-12">
+    <details class="mb-6 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-4 lg:hidden">
+      <summary class="cursor-pointer text-sm font-semibold">Documentation menu</summary>
+      <nav class="mt-4 space-y-4" aria-label="Documentation">
+        {nav.map((section) => (
+          <div>
+            <a href={`/doc/${section.href}.html`} class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:text-brand-600">{section.title}</a>
+            <ul class="mt-1.5 space-y-1">
+              {section.pages.map((p) => (
+                <li><a href={`/doc/${p.slug}.html`} class:list={['block rounded px-2 py-1 text-sm', p.slug === slug ? 'bg-brand-50 font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-300' : 'text-[var(--text-muted)] hover:text-[var(--text)]']}>{p.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </details>
+
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_13rem]">
+      <aside class="hidden lg:block">
+        <nav class="sticky top-24 max-h-[calc(100vh-7rem)] space-y-5 overflow-y-auto pb-8 pr-4" aria-label="Documentation">
+          {nav.map((section) => (
+            <div>
+              <a href={`/doc/${section.href}.html`} class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:text-brand-600">{section.title}</a>
+              <ul class="mt-1.5 space-y-0.5">
+                {section.pages.map((p) => (
+                  <li>
+                    <a
+                      href={`/doc/${p.slug}.html`}
+                      aria-current={p.slug === slug ? 'page' : undefined}
+                      class:list={[
+                        'block rounded-md px-2 py-1 text-[0.82rem] leading-snug transition-colors',
+                        p.slug === slug
+                          ? 'bg-brand-50 font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-300'
+                          : 'text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]',
+                      ]}
+                    >
+                      {p.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      <div class="min-w-0">
+        <slot />
+      </div>
+
+      <div class="hidden xl:block">
+        <slot name="toc" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
