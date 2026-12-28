@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import commitsData from '../generated/commits.json';
+
+const commits = (commitsData as any).commits as { sha: string; message: string; author: string; date: string; url: string }[];
 
 const features = [
   {
@@ -101,6 +104,34 @@ make &amp;&amp; sudo make install</code></pre>
       ))}
     </div>
   </section>
+
+  {commits.length > 0 && (
+    <section class="border-t border-[var(--border)]">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Recent commits</h2>
+            <p class="mt-2 text-[var(--text-muted)]">Latest work on the <code class="font-mono text-sm">master</code> branch.</p>
+          </div>
+          <a href="https://github.com/cherokee/webserver/commits/master" class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-300">Commit history →</a>
+        </div>
+        <ul class="mt-7 divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]">
+          {commits.map((c) => (
+            <li>
+              <a href={c.url} class="group block px-5 py-4 transition-colors hover:bg-[var(--surface)]">
+                <div class="flex items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+                  <span class="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono">{c.sha}</span>
+                  <time datetime={c.date}>{c.date}</time>
+                </div>
+                <p class="mt-2 text-sm font-medium group-hover:text-brand-600 dark:group-hover:text-brand-300">{c.message}</p>
+                <p class="mt-1 text-xs text-[var(--text-muted)]">{c.author}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <section class="border-y border-[var(--border)] bg-[var(--surface-muted)]">
     <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">

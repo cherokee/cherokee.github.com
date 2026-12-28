@@ -61,6 +61,6 @@ The `cherokee-project.com` custom domain stays configured there.
 - `src/layouts/`: `BaseLayout.astro` (site shell) and `DocLayout.astro` (manual shell)
 - `src/components/`: manual landing page and shared pieces
 - `src/styles/global.css`: Tailwind CSS v4 import, theme tokens and manual styles
-- `scripts/`: manual renderer, AsciiDoc config, navigation map, site checker
+- `scripts/`: manual renderer, commits fetcher, AsciiDoc config, navigation map, site checker
 - `public/`: static assets, contribution agreement files, `robots.txt`, `CNAME`
 - `dist/`: build output (generated)

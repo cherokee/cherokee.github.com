@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CHEROKEE_WEBSERVER: webserver
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 

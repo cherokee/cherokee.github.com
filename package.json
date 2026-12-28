@@ -5,8 +5,9 @@
   "version": "1.0.0",
   "scripts": {
     "docs": "python3 scripts/render_docs.py",
-    "dev": "npm run docs && astro dev",
-    "build": "npm run docs && astro build && pagefind --site dist",
+    "commits": "python3 scripts/fetch_commits.py",
+    "dev": "npm run docs && npm run commits && astro dev",
+    "build": "npm run docs && npm run commits && astro build && pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check && python3 scripts/check_site.py"
   },
