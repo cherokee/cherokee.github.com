@@ -2,7 +2,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.svg';
 
 interface Props {
   title: string;
@@ -36,6 +36,7 @@ const current = Astro.url.pathname;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#c8102e" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cherokee Web Server" />
@@ -59,7 +60,7 @@ const current = Astro.url.pathname;
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <div class="flex items-center gap-8">
           <a href="/" class="flex items-center" aria-label="Cherokee home">
-            <img src={logo.src} alt="Cherokee" class="h-9 w-auto dark:rounded-md dark:bg-white/90 dark:px-2 dark:py-1" width="540" height="214" />
+            <img src={logo.src} alt="Cherokee" class="h-8 w-auto dark:rounded-md dark:bg-white/95 dark:px-2 dark:py-1" width="160" height="36" />
           </a>
           <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
             {nav.map((item) => (
